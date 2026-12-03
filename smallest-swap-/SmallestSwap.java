@@ -13,24 +13,27 @@ public class SmallestSwap {
 		//Always remember, working is better than
 		//perfect.
 
-		int[] listOfNumbers = new int[n];
-		for (int x = 0; x < n; x++){
-			listOfNumbers[x] = sc.nextInt();
-		};
+		int[] a = new int[n];
+		int min = Integer.MAX_VALUE;
+		int minpos = -1;
 
-		int smallestnumberindex = 0;
-		for (int index = 1; index < listOfNumbers.length; index++ ){
-			if(listOfNumbers[index] < listOfNumbers[smallestnumberindex]){
-				smallestnumberindex = index;
+		for (int i = 0; i < n; i++){
+			a[i] = sc.nextInt();
+
+			if (a[i] <= min){
+				min = a[i];
+				minpos = i;
 			}
 		}
-		int c;
-		c = listOfNumbers[0];
-		listOfNumbers[0] = listOfNumbers[smallestnumberindex];
-		listOfNumbers[smallestnumberindex] = c;
 
-		for (int number : listOfNumbers){
-			System.out.println(number);
+		if (minpos != -1){
+			int temp = a[0];
+			a[0] = min;
+			a[minpos] = temp;
+		}
+
+		for (int k : a){
+			System.out.println(k);
 		}
 	}
 }
